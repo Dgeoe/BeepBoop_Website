@@ -31,38 +31,62 @@
 
     <!-- HOME -->
     <section class="hero" id="home">
+
+        <!-- BACKGROUND GAMEPLAY VIDEO -->
+        <video class="hero-video" autoplay muted loop playsinline preload="auto">
+            <source src="videos/HeroVideo.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+        </video>
+
         <div class="hero-content">
 
-            <!-- <h1>BEEP BOOP<br><span>PRODUCTIONS</span></h1> -->
-            <img src="images/Logo_Studio.gif" alt="Studio Logo" width="600" height="600">
-            
-            <p style="background-image: url('Screenshot 2026-10-10 12-34-56.png');"></p>
+            <!-- STUDIO LOGO -->
+            <img src="images/Logo_Studio.gif"
+                alt="Beep Boop Productions Logo"
+                class="hero-logo">
+
             <a href="#projects" class="btn">EXPLORE OUR WORK</a>
 
         </div>
-    </section>
 
+    </section>
 
     <!-- ABOUT -->
     <section class="about" id="about">
 
-        <p class="section-tag">WHO THE F*CK ARE YOU?</p>
+        <p class="section-tag">WHO ARE YOU?</p>
 
         <h2>ABOUT US</h2>
 
-        <p>
-            We are Beep Boop Productions, an indie game development
-            team based in Ireland, currently studying Game Design at TU Dublin.
-        </p>
+        <h3>
+            We are Beep Boop Productions, An indie game development team based in Ireland, currently studying Game Design at TU Dublin.
+        </h3>
+        <br></br>
+
+        <img class="tu-logo" src="images/TU_Dublin_Logo.png" alt="TU Dublin Logo">
+
+        <h4>
+            For our 4th year final game project, we are working on an
+            original game called Anamir.
+        </h4>
+        <br></br>
 
         <p>
-            For our 4th year final game project, 
-            we are working on an original game called Anamir.  
+            Right now, the majority of our focus is on developing a vertical slice of Anamir, establishing its core gameplay and visual style.
+        </p>
+        <p>
+            Our aim is to create a replayable multiplayer experience that friends can easily jump into and enjoy. 
+        </p>
+        
+        <p>
+            
+            Throughout development, we're constantly colaborating to better learn, experiment and refine our ideas
+            so we can bring the game to life and ensure it is as fun as possible.
         </p>
 
         <p>
             <a href="under-construction.html">
-            Learn more
+                Learn more
             </a>
         </p>
 
@@ -113,12 +137,12 @@
     <!-- TEAM -->
     <section class="team" id="team">
 
-        <p class="section-tag">THE PEOPLE BEHIND THE GAMES</p>
+        <p class="section-tag">THE PEOPLE BEHIND THE GAME</p>
 
         <h2>MEET THE TEAM</h2>
 
         <p>
-            We're honestly just a bunch of normal guys aha just chill normal people, you come here often?
+            Click on a team member to learn more about them and their role in the project.
         </p>
 
         <div class="team-container">
@@ -126,7 +150,7 @@
             <!-- NOTE FOR LATER: CHANGE LINK TO TEAM MEMBER PAGES WHEN THEY ARE MADE -->
             <a href="under-construction.html">
             <div class="team-card">
-                <div class="team-placeholder">?</div>
+                <div class="team-placeholder"><img src="images/RionaPfp.png" alt="Riona Sexton" width="93" height="93"></div>
                 <h3>Riona Sexton</h3>
                 <p>Team Lead</p>
             </div>
@@ -201,6 +225,24 @@
     </p>
 
 </footer>
+
+<script>
+    const hero = document.querySelector('.hero');
+    const video = document.getElementById('heroVideo');
+
+    // Play video when mouse enters hero
+    hero.addEventListener('mouseenter', () => {
+        video.play().catch(error => {
+            console.log("Video playback could not start:", error);
+        });
+    });
+
+    // Pause and reset video when mouse leaves hero
+    hero.addEventListener('mouseleave', () => {
+        video.pause();
+        video.currentTime = 0;
+    });
+</script>
 
 </body>
 </html>

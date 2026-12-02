@@ -33,11 +33,6 @@
     color: #ffffff;
 }
 
-.hero .btn {
-    margin-top: 40px;
-    margin-left: 25px;
-}
-
 
 /* Main Font for Site is  BAI JAMJUREE (kinda like the font from nintendo UI but fully copyright free */
 
@@ -108,16 +103,20 @@ nav a:hover {
     color: var(--purple-bright);
 }
 
+
 /* HERO */
 
 .hero {
     min-height: 85vh;
     display: flex;
     align-items: center;
-    padding: 8%;
+    justify-content: flex-start;
+    padding: 3% 8%;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
 
     background:
-        linear-gradient(90deg, #090711 20%, #090711aa),
         radial-gradient(
             circle at 75% 50%,
             #49246d,
@@ -126,9 +125,65 @@ nav a:hover {
         );
 }
 
-.hero-content {
-    max-width: 700px;
+/* BACKGROUND VIDEO */
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+
+    filter: brightness(0.35);
+    transition: filter 0.6s ease;
 }
+
+/* DARK OVERLAY */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 7, 17, 0.35);
+    z-index: -1;
+    transition: background 0.6s ease;
+}
+
+/* HOVER EFFECT */
+
+.hero:hover .hero-video {
+    filter: brightness(0.85);
+}
+
+.hero:hover::before {
+    background: rgba(9, 7, 17, 0.15);
+}
+
+/* LOGO AND CONTENT */
+
+.hero-content {
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+    z-index: 1;
+    text-align: left;
+    margin: 0;
+}
+
+.hero-logo {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 0;
+}
+
+.hero .btn {
+    margin-top: 40px;
+    margin-left: 25px;
+}
+
 
 .tag,
 .section-tag {
@@ -180,7 +235,7 @@ h1 span {
 /* ABOUT */
 
 .about {
-    text-align: center;
+    text-align: left;
     padding: 100px 10%;
     background: var(--background);
 }
@@ -200,6 +255,31 @@ h1 span {
     max-width: 750px;
     margin: 0 auto 20px;
     line-height: 1.8;
+}
+
+.about p:not(.section-tag) {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.about a {
+    color: var(--purple-bright);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.about a:hover {
+    color: var(--lavender);
+    text-shadow: 0 0 10px #c084fc88;
+}
+
+.tu-logo {
+    float: right;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 0 0 20px 35px;
 }
 
 /* PROJECTS */
@@ -436,4 +516,11 @@ footer {
         width: 100%;
         max-width: 300px;
     }
+
+    .tu-logo {
+    float: none;
+    display: block;
+    max-width: 220px;
+    margin: 0 auto 25px;
+}
 }
