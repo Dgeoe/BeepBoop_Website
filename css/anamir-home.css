@@ -62,14 +62,16 @@ body {
 .hero-content {
     width: 100%;
     max-width: 850px;
-    position: relative;
+    position: center;
     z-index: 1;
+    text-align: center;
 }
 
 .anamir-hero h1 {
     font-size: clamp(2.5rem, 7vw, 5rem);
     margin: 15px 0;
     color: #f5efff;
+    text-align: center;
 }
 
 .anamir-logo {
@@ -79,6 +81,7 @@ body {
     height: auto;
     object-fit: contain;
     margin: 0 auto 25px;
+    text-align: center;
 }
 
 .anamir-hero > .hero-content > p:not(.section-tag) {
@@ -86,6 +89,7 @@ body {
     color: #f5efff;
     line-height: 1.8;
     margin: 0 auto 25px;
+    text-align: center;
 }
 
 .coming-soon {
