@@ -1,22 +1,69 @@
-/* ANAMIR PAGE */
+/* =========================================
+   ANAMIR PAGE
+========================================= */
+
+body {
+    font-family: 'Bai Jamjuree', sans-serif;
+}
+
+.anamir-hero,
+.anamir-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.anamir-section-inner {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   HERO VIDEO
+========================================= */
 
 .anamir-hero {
-    min-height: 65vh;
+    min-height: 75vh;
     padding: 100px 20px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: #120e20;
+    isolation: isolate;
+    background: #090711;
 }
 
-.anamir-hero img {
-    width: 500px;
-    max-width: 80%;
-    height: auto;
-    object-fit: contain;
-    margin-bottom: 30px;
+.hero-video {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(rgba(18, 14, 32, 0.82), rgba(9, 7, 17, 0.88)),
+        rgba(132, 50, 156, 0.35);
+    transition: background 0.5s ease;
+}
+
+.anamir-hero:hover .hero-overlay {
+    background:
+        linear-gradient(rgba(18, 14, 32, 0.35), rgba(9, 7, 17, 0.5)),
+        rgba(100, 40, 150, 0.12);
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
 }
 
 .anamir-hero h1 {
@@ -25,70 +72,382 @@
     color: #f5efff;
 }
 
-.anamir-hero h1 span {
-    color: #c084fc;
+.anamir-logo {
+    display: block;
+    width: 500px;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 25px;
 }
 
-body {
-    font-family: 'Bai Jamjuree', sans-serif;
-}
-
-h1, h2, h3, h4, h5, h6,
-.logo,
-.btn,
-button,
-.section-tag {
-    font-family: 'Bai Jamjuree', sans-serif;
-}
-
-.anamir-hero > p:not(.section-tag) {
+.anamir-hero > .hero-content > p:not(.section-tag) {
     max-width: 650px;
-    color: #b7aabe;
+    color: #f5efff;
     line-height: 1.8;
-    margin-bottom: 25px;
+    margin: 0 auto 25px;
 }
+
+.coming-soon {
+    display: inline-block;
+    color: #d8b4fe;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   GENERAL SECTION STYLING
+========================================= */
 
 .anamir-section {
-    padding: 85px 10%;
-    text-align: center;
-}
-
-.anamir-section h2 {
-    color: #f5efff;
-    font-size: 2.5rem;
-    margin: 15px 0 25px;
-}
-
-.anamir-section > p:not(.section-tag) {
-    max-width: 750px;
-    margin: 15px auto;
-    color: #b7aabe;
-    line-height: 1.8;
+    padding: 100px 10%;
+    background: #090711;
 }
 
 .anamir-alt {
     background: #120e20;
 }
 
-.anamir-section .btn {
-    display: inline-block;
-    margin-top: 25px;
+.anamir-section h2 {
+    color: #f5efff;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 12px 0 30px;
 }
 
-@media (max-width: 600px) {
-    .anamir-hero {
-        padding: 75px 20px;
+.section-tag {
+    color: #c084fc;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.section-copy p:not(.section-tag) {
+    color: #b7aabe;
+    line-height: 1.9;
+    margin: 0 0 18px;
+}
+
+.section-intro {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    color: #b7aabe;
+    line-height: 1.9;
+    text-align: center;
+}
+
+
+/* =========================================
+   THE GAME
+========================================= */
+
+.image-text-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.section-copy {
+    min-width: 0;
+}
+
+.section-image {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #493365;
+    border-radius: 8px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+.section-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   THE STORY
+========================================= */
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    gap: 60px;
+}
+
+.story-section {
+    padding-bottom: 70px;
+}
+
+.poppet-link {
+    align-self: end;
+    justify-self: center;
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.poppet-link img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35));
+    transition: filter 0.3s ease;
+}
+
+.poppet-link span {
+    color: #d8b4fe;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #a855f7;
+    padding-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+.poppet-link:hover {
+    transform: translateY(-7px);
+}
+
+.poppet-link:hover span {
+    color: #c084fc;
+}
+
+
+/* =========================================
+   ROADMAP
+========================================= */
+
+.roadmap-section {
+    background: #090711;
+    text-align: center;
+}
+
+.roadmap-image {
+    width: 100%;
+    padding: 12px;
+    background: #120e20;
+    border: 1px solid #493365;
+    border-radius: 8px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+.roadmap-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   DEVELOPMENT INTRO
+========================================= */
+
+.development-heading {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.development-heading .section-intro {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   DEVLOG ENTRIES
+========================================= */
+
+.devlog-entry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    padding: 45px 0;
+    border-top: 1px solid #493365;
+}
+
+.devlog-entry:last-of-type {
+    border-bottom: 1px solid #493365;
+}
+
+.devlog-reverse .devlog-image {
+    order: 2;
+}
+
+.devlog-reverse .devlog-copy {
+    order: 1;
+}
+
+.devlog-image {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #493365;
+    border-radius: 8px;
+    background: #090711;
+}
+
+.devlog-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.devlog-image:hover img {
+    transform: scale(1.035);
+}
+
+.devlog-number {
+    display: inline-block;
+    color: #c084fc;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.devlog-copy h3 {
+    color: #f5efff;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin: 0 0 20px;
+}
+
+.devlog-copy p {
+    color: #b7aabe;
+    line-height: 1.9;
+    margin: 0 0 16px;
+}
+
+.devlog-copy p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.development-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 50px;
+}
+
+.development-buttons .btn {
+    display: inline-block;
+    margin: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .anamir-section {
+        padding: 80px 7%;
     }
 
-    .anamir-hero img {
-        width: 220px;
+    .image-text-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .section-image {
+        max-width: 750px;
+        margin: 0 auto;
+    }
+
+    .story-layout {
+        grid-template-columns: 1fr 230px;
+        gap: 35px;
+    }
+
+    .devlog-entry {
+        gap: 30px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .anamir-hero {
+        min-height: 65vh;
+        padding: 80px 20px;
+    }
+
+    .anamir-logo {
+        width: 300px;
+        max-width: 85%;
     }
 
     .anamir-section {
-        padding: 60px 7%;
+        padding: 65px 7%;
     }
 
     .anamir-section h2 {
         font-size: 2rem;
     }
+
+    .story-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .poppet-link {
+        max-width: 210px;
+        margin: 0 auto;
+    }
+
+    .poppet-link img {
+        max-height: 260px;
+    }
+
+    .development-heading {
+        margin-bottom: 40px;
+    }
+
+    .devlog-entry {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 35px 0;
+    }
+
+    .devlog-reverse .devlog-image,
+    .devlog-reverse .devlog-copy {
+        order: initial;
+    }
+
+    .devlog-image {
+        max-width: 100%;
+    }
+
+    .development-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .development-buttons .btn {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+    }
+
 }
