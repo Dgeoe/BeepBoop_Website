@@ -597,6 +597,14 @@ html {
     font-size: 14px;
 }
 
+.inspiration-icon {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+    color: var(--purple-bright);
+    font-size: 30px;
+}
+
 
 /* =========================================
    FUTURE
