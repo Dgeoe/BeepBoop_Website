@@ -1,0 +1,375 @@
+/* =========================================
+   THE RIFT - INSPIRATION GALLERY
+========================================= */
+
+.garden-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.garden-hero {
+    position: relative;
+    min-height: 380px;
+    padding: 110px 8% 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(168, 85, 247, 0.16),
+            transparent 65%
+        ),
+        var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+.garden-hero .section-tag {
+    color: var(--lavender);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.garden-hero h1 {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.garden-hero h1 span {
+    color: var(--purple-bright);
+    text-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+}
+
+.garden-hero p {
+    max-width: 600px;
+    margin: 22px 0 30px;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.garden-explore {
+    display: inline-block;
+    padding: 12px 24px;
+    color: var(--lavender);
+    border: 1px solid var(--purple);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: all 0.25s ease;
+}
+
+.garden-explore:hover {
+    color: var(--text);
+    background: var(--purple);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+}
+
+/* =========================================
+   GALLERY SECTION
+========================================= */
+
+.garden-gallery-section {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 80px 7%;
+}
+
+.garden-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.garden-heading .section-tag {
+    color: var(--purple-bright);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.garden-heading h2 {
+    margin: 10px 0 0;
+    color: var(--text);
+    font-size: clamp(22px, 3vw, 32px);
+    letter-spacing: 1px;
+}
+
+.garden-heading > p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
+
+.garden-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.garden-filter {
+    padding: 10px 16px;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.garden-filter:hover {
+    color: var(--lavender);
+    border-color: var(--purple);
+}
+
+.garden-filter.active {
+    color: var(--text);
+    background: var(--card);
+    border-color: var(--purple-bright);
+}
+
+/* =========================================
+   MASONRY GALLERY WALL
+========================================= */
+
+.garden-wall {
+    columns: 3 260px;
+    column-gap: 24px;
+    width: 100%;
+}
+
+.garden-item {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 24px;
+    padding: 10px;
+    break-inside: avoid;
+    vertical-align: top;
+
+    background: rgba(27, 21, 48, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.garden-item:hover {
+    border-color: var(--purple-bright);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12);
+}
+
+/* Hide filtered cards */
+
+.garden-item.garden-hidden {
+    display: none;
+}
+
+/* =========================================
+   GALLERY IMAGES
+========================================= */
+
+.garden-item-image {
+    width: 100%;
+    overflow: hidden;
+    background: #100c1b;
+    border-radius: 3px;
+}
+
+.garden-item-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 3px;
+}
+
+/* =========================================
+   RANDOM CONTRIBUTOR CREDIT
+========================================= */
+
+.garden-item-credit {
+    padding: 12px 3px 3px;
+
+    color: var(--lavender);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    opacity: 0.8;
+    transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.garden-item:hover .garden-item-credit {
+    color: var(--purple-bright);
+    opacity: 1;
+}
+
+/* =========================================
+   TEXT FILE LINK CARD
+========================================= */
+
+.garden-link-card {
+    padding: 10px;
+}
+
+.garden-link-card a {
+    display: flex;
+    min-height: 150px;
+    padding: 25px 15px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(168, 85, 247, 0.15),
+            transparent 75%
+        );
+
+    border: 1px dashed var(--border);
+    border-radius: 3px;
+
+    transition: border-color 0.25s ease;
+}
+
+.garden-link-card:hover a {
+    border-color: var(--purple-bright);
+}
+
+.garden-link-symbol {
+    color: var(--purple-bright);
+    font-size: 35px;
+}
+
+.garden-link-title {
+    color: var(--lavender);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.garden-link-description {
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   END NOTE
+========================================= */
+
+.garden-end-note {
+    margin-top: 55px;
+    padding: 30px 15px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.garden-end-note p {
+    margin: 0;
+    color: var(--lavender);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .garden-gallery-section {
+        padding: 65px 5%;
+    }
+
+    .garden-wall {
+        columns: 2 220px;
+        column-gap: 18px;
+    }
+
+    .garden-item {
+        margin-bottom: 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .garden-hero {
+        min-height: 320px;
+        padding: 85px 6%;
+    }
+
+    .garden-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .garden-heading > p {
+        margin-top: 0;
+    }
+
+    .garden-filters {
+        gap: 8px;
+    }
+
+    .garden-filter {
+        padding: 9px 12px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 480px) {
+    .garden-gallery-section {
+        padding: 50px 5%;
+    }
+
+    .garden-wall {
+        columns: 1;
+    }
+
+    .garden-item {
+        margin-bottom: 18px;
+    }
+
+    .garden-hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .garden-hero p {
+        font-size: 14px;
+    }
+}
