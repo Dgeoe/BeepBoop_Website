@@ -3,163 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anamir Runner | Beep Boop Productions</title>
-
-    <link rel="icon" type="image/png" href="./images/WebsiteFavicon.png">
+    <meta name="theme-color" content="#090711">
+    <link rel="icon" type="image/png" href="images/WebsiteFavicon.png">
+    <title>Anamir: Web Runner | Beep Boop Productions</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Keep the same shared site stylesheet used by the rest of your website. -->
     <link rel="stylesheet" href="css/style.css">
-
-    <style>
-        .runner-page {
-            min-height: 75vh;
-            padding: 100px 5% 80px;
-            text-align: center;
-        }
-
-        .runner-page h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            color: var(--text);
-            margin-bottom: 10px;
-        }
-
-        .runner-page h1 span {
-            color: var(--purple-bright);
-        }
-
-        .runner-intro {
-            color: var(--text-muted);
-            margin-bottom: 35px;
-        }
-
-        .game-container {
-            max-width: 950px;
-            margin: 0 auto;
-            padding: 15px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
-        }
-
-        .game-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 5px 10px 15px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        #score {
-            color: var(--purple-bright);
-            font-weight: 700;
-        }
-
-        #game {
-            display: block;
-            width: 100%;
-            height: auto;
-            background: #100b1d;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            touch-action: manipulation;
-        }
-
-        .game-instructions {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin: 18px 0 5px;
-        }
-
-        .game-button {
-            background: var(--purple);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            padding: 10px 25px;
-            margin-top: 12px;
-            font-family: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-
-        .game-button:hover {
-            background: var(--purple-bright);
-            transform: translateY(-2px);
-        }
-
-        .game-over {
-            color: #ff8bba;
-            font-weight: 700;
-            min-height: 24px;
-            margin-top: 12px;
-        }
-
-        .anamir-cta {
-            margin: 65px auto 10px;
-            max-width: 650px;
-        }
-
-        .anamir-cta h2 {
-            color: var(--text);
-            font-size: 2rem;
-            margin-bottom: 12px;
-        }
-
-        .anamir-cta p {
-            color: var(--text-muted);
-            margin-bottom: 25px;
-        }
-
-        .anamir-link {
-            display: inline-block;
-            background: var(--purple);
-            color: white;
-            padding: 13px 30px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: 0.2s ease;
-        }
-
-        .anamir-link:hover {
-            background: var(--purple-bright);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 600px) {
-            .runner-page {
-                padding: 65px 4% 50px;
-            }
-
-            .game-container {
-                padding: 8px;
-            }
-
-            .game-top {
-                font-size: 0.8rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/anamir-runner.css">
 </head>
-
 <body>
 
-    <!-- HEADER -->
+    <!-- Shared Beep Boop header -->
     <header>
         <div class="logo">
-            <a href="index.html">
-                BEEP BOOP<span> PRODUCTIONS</span>
-            </a>
+            <a href="index.html">BEEP BOOP<span> PRODUCTIONS</span></a>
         </div>
-
         <nav>
-            <a href="index.html#home">Home</a>
+            <a href="index.html">Home</a>
             <a href="index.html#about">About</a>
             <a href="index.html#projects">Projects</a>
             <a href="index.html#team">Team</a>
@@ -167,59 +31,101 @@
         </nav>
     </header>
 
-
-    <!-- GAME -->
     <main class="runner-page">
-
-        <h1>ANAMIR <span>RUNNER</span></h1>
-
-        <p class="runner-intro">
-            How long can you survive the black hole? 
-        </p>
-
-        <div class="game-container">
-
-            <div class="game-top">
-                <span>Anamir Web Runner</span>
-                <span>SCORE: <span id="score">0</span></span>
-            </div>
-
-            <canvas id="game" width="900" height="260"></canvas>
-
-            <p class="game-instructions">
-                Press SPACE or ↑ to jump. On mobile, tap the game!
-            </p>
-
-            <button class="game-button" id="restart">START GAME</button>
-
-        </div>
-
-
-        <!-- ANAMIR LINK -->
-        <section class="anamir-cta">
-
-            <h2>Want to see the real thing?</h2>
-
-            <p>
-                This is just a little taste of the chaos.
-                Check out Anamir, our multiplayer party racing game!
-            </p>
-
-            <a href="anamir-home.html" class="anamir-link">
-                CHECK OUT ANAMIR →
-            </a>
-
+        <section class="runner-intro">
+            <span class="runner-eyebrow">ANAMIR: WEB RUNNER</span>
+            <h1>HOW LONG CAN YOU <span>ESCAPE THE BLACK HOLE?</span></h1>
         </section>
 
+        <section class="runner-shell" aria-label="Anamir endless runner game">
+            <div class="runner-hud">
+                <div class="hud-stat">
+                    <span class="hud-label">SCORE</span>
+                    <strong id="scoreValue">00000</strong>
+                </div>
+                <div class="hud-centre" id="gameStatus" aria-live="polite">READY WHEN YOU ARE</div>
+                <div class="hud-stat hud-stat-right">
+                    <span class="hud-label">PERSONAL BEST</span>
+                    <strong id="bestValue">00000</strong>
+                </div>
+            </div>
+
+            <div class="runner-canvas-wrap">
+                <canvas id="runnerCanvas" width="1000" height="360"
+                    aria-label="Poppet running through the game world. Press Space or Arrow Up to jump and Arrow Down to slide."></canvas>
+
+                <div class="runner-overlay" id="startOverlay">
+                    <span class="overlay-kicker">THE TABLE IS SET</span>
+                    <h2>READY TO RUN?</h2>
+                    <p>Jump over hazards. Slide beneath dangers. Keep moving.</p>
+                    <button class="runner-button" id="startButton" type="button">START RUNNING</button>
+                </div>
+
+                <div class="runner-overlay runner-overlay-hidden" id="gameOverOverlay">
+                    <span class="overlay-kicker">CONSUMED BY THE BLACK HOLE</span>
+                    <h2>RUN OVER</h2>
+                    <p>Your score: <strong id="finalScore">0</strong></p>
+                    <form id="scoreForm" class="score-form">
+                        <label for="initialsInput">ENTER THREE LETTERS TO SHARE YOUR SCORE</label>
+                        <input id="initialsInput" name="initials" type="text" maxlength="3"
+                            minlength="3" pattern="[A-Za-z]{3}" autocomplete="off"
+                            placeholder="BOB" aria-label="Three letter player initials" required>
+                        <button class="runner-button" id="submitScoreButton" type="submit">SUBMIT SCORE</button>
+                    </form>
+                    <p class="score-message" id="scoreMessage" aria-live="polite"></p>
+                    <button class="runner-text-button" id="restartButton" type="button">RUN AGAIN ↗</button>
+                </div>
+            </div>
+
+            <div class="runner-controls">
+                <span><kbd>SPACE</kbd> / <kbd>↑</kbd> JUMP</span>
+                <span><kbd>↓</kbd> SLIDE</span>
+                <span class="mobile-hint">TAP UP TO JUMP · TAP DOWN TO SLIDE</span>
+            </div>
+            <div class="runner-touch-controls">
+                <button type="button" id="touchJump" aria-label="Jump">JUMP</button>
+                <button type="button" id="touchSlide" aria-label="Slide">SLIDE</button>
+            </div>
+        </section>
+
+        <section class="runner-lower-grid">
+            <div class="leaderboard-panel">
+                <div class="runner-section-heading">
+                    <span class="runner-eyebrow">THE SURVIVORS</span>
+                    <h2>GLOBAL TOP 10</h2>
+                </div>
+                <p class="panel-intro">Can you make it onto the leaderboard?</p>
+                <ol class="leaderboard-list" id="leaderboardList">
+                    <li class="leaderboard-empty">The leaderboard will appear here once connected.</li>
+                </ol>
+                <p class="leaderboard-note" id="leaderboardNote">Global scores require the Supabase setup described in SETUP.md.</p>
+            </div>
+
+            <div class="challenge-panel">
+                <span class="runner-eyebrow">Dr. Troupmaster needs more volunteers...</span>
+                <h2>SHARE WITH YOUR FRIENDS.</h2>
+                <p>See who can survive the longest. A little competition never hurt anyone.</p>
+                <button class="runner-button runner-button-secondary" id="shareButton" type="button">SHARE THE CHALLENGE ↗</button>
+                <div class="personal-best-note">
+                    <p>Your personal best is saved on this device automatically.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="runner-promo">
+            <span class="runner-eyebrow">HAD FUN?</span>
+            <h2>THAT WAS JUST A GLIMPSE.</h2>
+            <p>Check out the real deal and discover more about Anamir.</p>
+            <!-- Change this to your actual Anamir page URL if it differs. -->
+            <a class="runner-button runner-promo-link" href="https://cillian6413.itch.io/anamir">EXPERIENCE THE REAL ANAMIR ↗</a>
+        </section>
     </main>
 
-
-    <!-- FOOTER -->
+    <!-- Shared Beep Boop footer -->
     <footer>
         <div class="footer-logo">
             <a href="index.html">BEEP BOOP PRODUCTIONS</a>
         </div>
-
         <div class="footer-links">
             <a href="index.html">Home</a>
             <a href="index.html#about">About</a>
@@ -227,12 +133,11 @@
             <a href="index.html#team">Team</a>
             <a href="contact.html">Contact</a>
         </div>
-
         <p>4th Year Game Design | TU Dublin</p>
-        <p class="copyright">
-            © 2026 Beep Boop Productions. All rights reserved.
-        </p>
+        <p class="copyright">© 2026 Beep Boop Productions. All rights reserved.</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/runner.js"></script>
 </body>
 </html>
