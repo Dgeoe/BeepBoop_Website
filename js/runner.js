@@ -298,7 +298,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const pulse = 1 + Math.sin(blackHolePulse) * 0.035;
 
-        if (images.blackhole) {
+        if (images.blackhole) 
+            {
             const size = 178 * pulse;
 
             ctx.save();
@@ -314,23 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             ctx.restore();
-
-        } else {
-            const glow = ctx.createRadialGradient(
-                25, 222, 8,
-                25, 222, 115
-            );
-
-            glow.addColorStop(0, "#030207");
-            glow.addColorStop(0.4, "#160a25");
-            glow.addColorStop(0.7, "rgba(168,85,247,0.4)");
-            glow.addColorStop(1, "rgba(168,85,247,0)");
-
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(25, 222, 115, 0, Math.PI * 2);
-            ctx.fill();
-        }
+            } 
 
         // Wooden tabletop.
         const wood = ctx.createLinearGradient(0, groundY, 0, h);
@@ -340,22 +325,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.fillStyle = wood;
         ctx.fillRect(0, groundY, w, h - groundY);
 
-        // Subtle wood grain, scrolling beneath the player.
-        ctx.save();
-        ctx.globalAlpha = 0.24;
-        ctx.strokeStyle = "#d49a62";
-        ctx.lineWidth = 2;
-        for (let i = 0; i < 13; i++) {
-            const y = groundY + 9 + i * 5;
-            const offset = (groundOffset * (0.25 + (i % 3) * 0.08)) % 150;
-            ctx.beginPath();
-            ctx.moveTo(-150 - offset, y);
-            ctx.bezierCurveTo(80 - offset, y - 3, 170 - offset, y + 3, 330 - offset, y);
-            ctx.bezierCurveTo(500 - offset, y - 2, 650 - offset, y + 2, 850 - offset, y);
-            ctx.stroke();
-        }
-        ctx.restore();
-
         // Long red table runner across the tabletop.
         const runner = ctx.createLinearGradient(0, groundY + 12, 0, groundY + 72);
         runner.addColorStop(0, "#9f2637");
@@ -363,19 +332,6 @@ document.addEventListener("DOMContentLoaded", () => {
         runner.addColorStop(1, "#54101e");
         ctx.fillStyle = runner;
         ctx.fillRect(0, groundY + 12, w, 60);
-
-        // Stitched runner edges.
-        ctx.save();
-        ctx.strokeStyle = "rgba(238, 180, 157, 0.55)";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([5, 7]);
-        ctx.beginPath();
-        ctx.moveTo(0, groundY + 17);
-        ctx.lineTo(w, groundY + 17);
-        ctx.moveTo(0, groundY + 67);
-        ctx.lineTo(w, groundY + 67);
-        ctx.stroke();
-        ctx.restore();
 
         // Front edge of the tabletop.
         ctx.strokeStyle = "#d19a65";
