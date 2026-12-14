@@ -284,38 +284,23 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, w, h);
 
-        // Background stars.
-        for (let i = 0; i < 30; i++) {
-            const x = (i * 97 + 35) % w;
-            const y = 35 + ((i * 53) % 155);
-
-            ctx.fillStyle = "rgba(192,132,252,0.3)";
-            ctx.fillRect(x, y, 2, 2);
-        }
-
         // Black hole on the left.
         blackHolePulse += 0.035;
 
         const pulse = 1 + Math.sin(blackHolePulse) * 0.035;
 
         if (images.blackhole) 
-            {
+        {
             const size = 178 * pulse;
 
             ctx.save();
             ctx.shadowColor = "rgba(168,85,247,0.6)";
             ctx.shadowBlur = 28;
 
-            ctx.drawImage(
-                images.blackhole,
-                -42,
-                groundY - size + 22,
-                size,
-                size
-            );
+            ctx.drawImage(images.blackhole, -42, groundY - size + 22, size, size);
 
             ctx.restore();
-            } 
+        } 
 
         // Wooden tabletop.
         const wood = ctx.createLinearGradient(0, groundY, 0, h);
