@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ]
         },
 
-        supabaseUrl: "https://bpgfighykymdjmttswdx.supabase.co",
+        supabaseUrl: "https://bpgfighykymdjmttswdx.supabase.co", 
         supabaseAnonKey: "sb_publishable_Oj100YfIsO7GZekMJmAFjQ_DAkW9N75",
         leaderboardTable: "runner_scores",
 
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const shareButton = document.getElementById("shareButton");
 
-    // Stop if the essential game elements are missing
+    // **** Stop if the essential game elements are missing
     if (!canvas || !startButton || !startOverlay) {
         console.error("Runner setup error: Required HTML elements could not be found.");
         return;
@@ -78,10 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const ctx = canvas.getContext("2d");
 
-    if (!ctx) {
-        console.error("Runner setup error: Canvas could not be started.");
-        return;
-    }
+    if (!ctx) {return;}
 
     // GAME VARIABLES
 
