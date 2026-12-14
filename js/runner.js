@@ -1,41 +1,34 @@
-/* =========================================
-   ANAMIR WEB RUNNER
-   Beep Boop Productions
-========================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
-    // -----------------------------
-    // CONFIGURATION
-    // -----------------------------
+    // CONFIGURE all images and game settings 
 
     const CONFIG = {
         assets: {
-            idle: "images/Runner/Poppet_Idle.png",
-            run: "images/Runner/Poppet_Run.png",
-            jump: "images/Runner/Poppet_Jump.png",
-            slide: "images/Runner/Poppet_Slide.png",
-            blackhole: "images/Runner/Blackhole.png",
+            idle: "images/runner/Poppet_Idle.png",
+            run: "images/runner/Poppet_Run.png",
+            jump: "images/runner/Poppet_Jump.png",
+            slide: "images/runner/Poppet_Slide.png",
+            blackhole: "images/runner/Blackhole.png",
 
             obstacles: [
             {
                 name: "pig",
-                path: "images/runner/obstacles/Pig.png",
+                path: "images/runner/obstacles/pig.png",
                 kind: "jump",
                 width: 104,
                 height: 58
             },
             {
                 name: "grape",
-                path: "images/runner/obstacles/Grape.png",
+                path: "images/runner/obstacles/grape.png",
                 kind: "slide",
                 width: 58,
                 height: 88
             },
             {
                 name: "cheese",
-                path: "images/runner/obstacles/Cheese.png",
+                path: "images/runner/obstacles/cheese.png",
                 kind: "jump",
                 width: 58,
                 height: 42
@@ -53,9 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         height: 360
     };
 
-    // -----------------------------
     // PAGE ELEMENTS
-    // -----------------------------
 
     const canvas = document.getElementById("runnerCanvas");
     const startButton = document.getElementById("startButton");
@@ -79,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const shareButton = document.getElementById("shareButton");
 
-    // Stop safely if the essential game elements are missing.
+    // Stop if the essential game elements are missing
     if (!canvas || !startButton || !startOverlay) {
         console.error("Runner setup error: Required HTML elements could not be found.");
         return;
@@ -92,9 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // -----------------------------
     // GAME VARIABLES
-    // -----------------------------
 
     const images = {};
     let obstacleImages = [];
@@ -117,7 +106,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const groundY = 300;
 
-    const player = {
+    const player = 
+    {
         x: 175,
         y: groundY,
         size: 96,
@@ -128,50 +118,56 @@ document.addEventListener("DOMContentLoaded", () => {
         mode: "run"
     };
 
-    // -----------------------------
     // PERSONAL BEST
-    // -----------------------------
 
     function getPersonalBest() {
-        try {
+        try 
+        { 
             return Number(localStorage.getItem(CONFIG.localBestKey)) || 0;
-        } catch (error) {
+        } 
+        catch (error) 
+        {
             return 0;
         }
     }
 
     function savePersonalBest(value) {
-        try {
+        try 
+        {
             localStorage.setItem(CONFIG.localBestKey, String(value));
-        } catch (error) {
+        } 
+        catch (error) 
+        {
             console.warn("Could not save personal best.");
         }
     }
 
-    function formatScore(value) {
+    function formatScore(value) 
+    {
         return String(Math.floor(value)).padStart(5, "0");
     }
 
     let personalBest = getPersonalBest();
 
-    if (bestValue) {
+    if (bestValue) 
+    {
         bestValue.textContent = formatScore(personalBest);
     }
 
-    // -----------------------------
-    // IMAGE LOADING
-    // -----------------------------
+    // LOAD all images
 
     function loadImage(name, path) {
         return new Promise(resolve => {
             const image = new Image();
 
-            image.onload = () => {
+            image.onload = () => 
+            {
                 images[name] = image;
                 resolve(image);
             };
 
-            image.onerror = () => {
+            image.onerror = () => 
+            {
                 console.warn("Image not found:", path);
                 images[name] = null;
                 resolve(null);
@@ -183,50 +179,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function loadAssets() 
     {
-        await Promise.all([
-            loadImage("idle", CONFIG.assets.idle),
-            loadImage("run", CONFIG.assets.run),
-            loadImage("jump", CONFIG.assets.jump),
-            loadImage("slide", CONFIG.assets.slide),
-            loadImage("blackhole", CONFIG.assets.blackhole)
-        ]);
+        await Promise.all
+        (
+            [loadImage("idle", CONFIG.assets.idle), loadImage("run", CONFIG.assets.run), loadImage("jump", CONFIG.assets.jump), loadImage("slide", CONFIG.assets.slide), loadImage("blackhole", CONFIG.assets.blackhole)]
+        );
 
         obstacleImages = await Promise.all(
-            CONFIG.assets.obstacles.map(async obstacle => ({
+            CONFIG.assets.obstacles.map(async obstacle => 
+                (
+                {
                 ...obstacle,
-                image: await loadImage(
-                    "obstacle-" + obstacle.name,
-                    obstacle.path
-                )
-            }))
+                image: await loadImage("obstacle-" + obstacle.name, obstacle.path)
+                }
+                ))
         );
     }
 
-    // -----------------------------
-    // SUPABASE
-    // -----------------------------
+    // SUPABASE Leaderboard
 
-    function setupLeaderboard() {
-        if (!CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey) {
-            if (leaderboardNote) {
-                leaderboardNote.textContent =
-                    "Global leaderboard connection has not been configured yet.";
+    function setupLeaderboard() 
+    {
+        if (!CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey) 
+            {
+                if (leaderboardNote) {leaderboardNote.textContent = "Global leaderboard connection not on";}
+                return;
             }
-            return;
-        }
 
         if (!window.supabase || !window.supabase.createClient) {
-            if (leaderboardNote) {
-                leaderboardNote.textContent =
-                    "Leaderboard service could not be loaded.";
-            }
+            if (leaderboardNote) { leaderboardNote.textContent = "Leaderboard not on";}
             return;
         }
 
-        supabaseClient = window.supabase.createClient(
-            CONFIG.supabaseUrl,
-            CONFIG.supabaseAnonKey
-        );
+        supabaseClient = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
 
         loadLeaderboard();
     }
