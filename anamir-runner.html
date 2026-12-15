@@ -55,7 +55,7 @@
                 <div class="runner-overlay" id="startOverlay">
                     <span class="overlay-kicker">THE TABLE IS SET</span>
                     <h2>READY TO RUN?</h2>
-                    <p>Jump, Slide, Keep moving.</p>
+                    <p>Jump, Slide, Keep moving</p>
                     <button class="runner-button" id="startButton" type="button">START RUNNING</button>
                 </div>
 
@@ -64,14 +64,14 @@
                     <h2>RUN OVER</h2>
                     <p>Your score: <strong id="finalScore">0</strong></p>
                     <form id="scoreForm" class="score-form">
-                        <label for="initialsInput">ENTER THREE LETTERS TO SHARE YOUR SCORE</label>
+                        <label for="initialsInput">ENTER YOUR NAME AND SHARE YOUR SCORE</label>
                         <input id="initialsInput" name="initials" type="text" maxlength="3"
                             minlength="3" pattern="[A-Za-z]{3}" autocomplete="off"
-                            placeholder="BOB" aria-label="Three letter player initials" required>
+                            placeholder="POP" aria-label="Three letter player initials" required>
                         <button class="runner-button" id="submitScoreButton" type="submit">SUBMIT SCORE</button>
                     </form>
                     <p class="score-message" id="scoreMessage" aria-live="polite"></p>
-                    <button class="runner-text-button" id="restartButton" type="button">RUN AGAIN ↗</button>
+                    <button class="runner-text-button" id="restartButton" type="button">RUN AGAIN ?</button>
                 </div>
             </div>
 
@@ -86,26 +86,44 @@
             </div>
         </section>
 
+
         <section class="runner-lower-grid">
             <div class="leaderboard-panel">
                 <div class="runner-section-heading">
                     <span class="runner-eyebrow">THE TOP POPPETS</span>
                     <h2>GLOBAL TOP 10</h2>
                 </div>
-                <p class="panel-intro">Can you make it onto the leaderboard?</p>
+
+                <p class="panel-intro">
+                    Can you make it onto the leaderboard?
+                </p>
+
+                <!-- Leaderboard entries -->
+                <ol id="leaderboardList" class="leaderboard-list">
+                    <li class="leaderboard-empty">
+                        Loading leaderboard...
+                    </li>
+                </ol>
+
+                <!-- Connection status -->
+                <p id="leaderboardNote" class="leaderboard-note">
+                    Connecting to global leaderboard...
+                </p>
             </div>
 
+
             <div class="challenge-panel">
-                <span class="runner-eyebrow">Invite friends to the challenge</span>
+                <span class="runner-eyebrow">Invite your friends to the challenge</span>
                 <h2>Dr. Troupmaster needs more volunteers...</h2>
                 <button class="runner-button runner-button-secondary" id="shareButton" type="button">SHARE WITH FRIENDS</button>
+                <img src="images/troupmaster.png" alt="Share your score with friends" class="share-image" width="600px" height="auto">
                 </div>
             </div>
         </section>
 
         <section class="runner-promo">
             <h2>Check out the real deal.</h2>
-            <a class="runner-button runner-promo-link" href="https://cillian6413.itch.io/anamir">EXPERIENCE THE REAL ANAMIR ↗</a>
+            <a class="runner-button runner-promo-link" href="https://cillian6413.itch.io/anamir">EXPERIENCE THE REAL ANAMIR</a>
         </section>
     </main>
 
