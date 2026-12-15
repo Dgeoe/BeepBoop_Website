@@ -10,30 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
             jump: "images/runner/Poppet_Jump.png",
             slide: "images/runner/Poppet_Slide.png",
             blackhole: "images/runner/Blackhole.png",
-
+            table: "images/runner/Table.png",
             obstacles: [
-            {
-                name: "pig",
-                path: "images/runner/obstacles/pig.png",
-                kind: "jump",
-                width: 104,
-                height: 58
-            },
-            {
-                name: "grape",
-                path: "images/runner/obstacles/grape.png",
-                kind: "slide",
-                width: 58,
-                height: 88
-            },
-            {
-                name: "cheese",
-                path: "images/runner/obstacles/cheese.png",
-                kind: "jump",
-                width: 58,
-                height: 42
-            }
-        ]
+                { name: "jump-grape", file: "images/runner/obstacles/grape.png", kind: "jump", width: 58, height: 58 },
+                { name: "jump-cheese", file: "images/runner/obstacles/cheese.png", kind: "jump", width: 58, height: 58 },
+                { name: "slide-pig", file: "images/runner/obstacles/pig.png", kind: "slide", width: 104, height: 104 },
+            ]
         },
 
         supabaseUrl: "https://bpgfighykymdjmttswdx.supabase.co", 
@@ -96,6 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let spawnTimer = 0;
 
     let obstacles = [];
+    let windStreaks = [];
 
     let groundOffset = 0;
     let blackHolePulse = 0;
@@ -176,20 +159,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function loadAssets() 
     {
-        await Promise.all
-        (
-            [loadImage("idle", CONFIG.assets.idle), loadImage("run", CONFIG.assets.run), loadImage("jump", CONFIG.assets.jump), loadImage("slide", CONFIG.assets.slide), loadImage("blackhole", CONFIG.assets.blackhole)]
-        );
+        await Promise.all([
+            loadImage("idle", CONFIG.assets.idle),
+            loadImage("run", CONFIG.assets.run),
+            loadImage("jump", CONFIG.assets.jump),
+            loadImage("slide", CONFIG.assets.slide),
+            loadImage("blackhole", CONFIG.assets.blackhole),
+            loadImage("table", CONFIG.assets.table)
+        ]);
 
-        obstacleImages = await Promise.all(
-            CONFIG.assets.obstacles.map(async obstacle => 
-                (
-                {
-                ...obstacle,
-                image: await loadImage("obstacle-" + obstacle.name, obstacle.path)
-                }
-                ))
-        );
+        // Obstacle assets are listed directly in CONFIG above. Browsers cannot
+        // enumerate a server folder, so add new obstacles by adding one config entry.
+        obstacleImages = (await Promise.all(CONFIG.assets.obstacles.map(async obstacle => {
+            if (!obstacle.file || !["jump", "slide"].includes(obstacle.kind)) {
+                console.warn("Skipping invalid obstacle configuration:", obstacle);
+                return null;
+            }
+            const image = await loadImage("obstacle-" + obstacle.name, obstacle.file);
+            if (!image) return null;
+            return {
+                name: obstacle.name,
+                kind: obstacle.kind,
+                width: obstacle.width || image.naturalWidth,
+                height: obstacle.height || image.naturalHeight,
+                image
+            };
+        }))).filter(Boolean);
     }
 
     // SUPABASE Leaderboard
@@ -270,58 +265,69 @@ document.addEventListener("DOMContentLoaded", () => {
     // BACKGROUND
     // -----------------------------
 
+    function createWindStreaks() {
+        windStreaks = Array.from({ length: 12 }, () => ({
+            x: Math.random() * CONFIG.width,
+            y: 18 + Math.random() * (groundY - 35),
+            length: 12 + Math.random() * 48,
+            alpha: 0.12 + Math.random() * 0.32,
+            width: 0.7 + Math.random() * 1.4
+        }));
+    }
+
+    function updateWindStreaks(dt) {
+        const windSpeed = speed * 1.35;
+        windStreaks.forEach(streak => {
+            streak.x -= windSpeed * dt;
+            if (streak.x + streak.length < 0) {
+                streak.x = CONFIG.width + Math.random() * 100;
+                streak.y = 18 + Math.random() * (groundY - 35);
+                streak.length = 12 + Math.random() * 48;
+                streak.alpha = 0.12 + Math.random() * 0.32;
+            }
+        });
+    }
+
     function drawBackground() {
         const w = CONFIG.width;
         const h = CONFIG.height;
 
-        const gradient = ctx.createLinearGradient(0, 0, 0, h);
-        gradient.addColorStop(0, "#100b1b");
-        gradient.addColorStop(1, "#171027");
+        // Preserve the scene above the tabletop; draw the table only in its
+        // lower ground strip instead of stretching it over the whole canvas.
+        const tableTop = 240;
+        const sky = ctx.createLinearGradient(0, 0, 0, tableTop);
+        sky.addColorStop(0, "#100b1b");
+        sky.addColorStop(1, "#171027");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, tableTop);
 
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, w, h);
+        if (images.table) {
+            ctx.drawImage(images.table, 0, tableTop, w, h - tableTop);
+        }
 
-        // Black hole on the left.
+        // Wind streaks 
+        ctx.save();
+        windStreaks.forEach(streak => {
+            ctx.beginPath();
+            ctx.moveTo(streak.x, streak.y);
+            ctx.lineTo(streak.x + streak.length, streak.y);
+            ctx.strokeStyle = `rgba(224, 214, 255, ${streak.alpha})`;
+            ctx.lineWidth = streak.width;
+            ctx.stroke();
+        });
+        ctx.restore();
+
+        // Black hole on the left
         blackHolePulse += 0.035;
-
         const pulse = 1 + Math.sin(blackHolePulse) * 0.035;
-
-        if (images.blackhole) 
-        {
+        if (images.blackhole) {
             const size = 178 * pulse;
-
             ctx.save();
             ctx.shadowColor = "rgba(168,85,247,0.6)";
             ctx.shadowBlur = 28;
-
-            ctx.drawImage(images.blackhole, -42, groundY - size + 22, size, size);
-
+            ctx.drawImage(images.blackhole, -42, groundY - size - 22, size, size);
             ctx.restore();
-        } 
-
-        // Wooden tabletop.
-        const wood = ctx.createLinearGradient(0, groundY, 0, h);
-        wood.addColorStop(0, "#8b542f");
-        wood.addColorStop(0.18, "#704124");
-        wood.addColorStop(1, "#4a291b");
-        ctx.fillStyle = wood;
-        ctx.fillRect(0, groundY, w, h - groundY);
-
-        // Long red table runner across the tabletop.
-        const runner = ctx.createLinearGradient(0, groundY + 12, 0, groundY + 72);
-        runner.addColorStop(0, "#9f2637");
-        runner.addColorStop(0.5, "#7d1729");
-        runner.addColorStop(1, "#54101e");
-        ctx.fillStyle = runner;
-        ctx.fillRect(0, groundY + 12, w, 60);
-
-        // Front edge of the tabletop.
-        ctx.strokeStyle = "#d19a65";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(0, groundY + 1);
-        ctx.lineTo(w, groundY + 1);
-        ctx.stroke();
+        }
     }
 
     // -----------------------------
@@ -356,38 +362,27 @@ document.addEventListener("DOMContentLoaded", () => {
     // OBSTACLES
     // -----------------------------
 
-    function spawnObstacle() 
-    {
+    function spawnObstacle() {
         const available = obstacleImages.filter(o => o.image);
+        if (!available.length) return;
 
-        const selected = available.length
-            ? available[Math.floor(Math.random() * available.length)]
-            : null;
+        const selected = available[Math.floor(Math.random() * available.length)];
+        const kind = selected.kind;
+        let width = selected.width;
+        let height = selected.height;
 
-        // Every object has an independent 50/50 chance
-        // of appearing on the floor or in the air.
-        const kind = Math.random() < 0.5 ? "jump" : "slide";
-
-        let width = selected ? selected.width : 54;
-        let height = selected ? selected.height : 58;
-
-        if (kind === "slide") {
-            // Scale airborne objects down to leave room underneath.
-            const scale = Math.min(1, 38 / height);
-
-            width *= scale;
-            height *= scale;
-        }
+        // Airborne hazards sit low enough to intersect a standing Poppet,
+        // but high enough to pass over the crouched slide hitbox.
 
         obstacles.push({
             x: CONFIG.width + 30,
             y: kind === "jump"
                 ? groundY - height
-                : groundY - 88 - height,
+                : groundY - 48 - height,
             width,
             height,
             kind,
-            image: selected ? selected.image : null
+            image: selected.image
         });
     }
 
@@ -421,9 +416,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const playerBox = player.mode === "slide"
             ? {
                 x: player.x + 12,
-                y: groundY - 43,
+                y: groundY - 40,
                 width: 68,
-                height: 38
+                height: 36
             }
             : {
                 x: player.x + 18,
@@ -440,6 +435,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 height: obstacle.height - 8
             };
 
+            // Overhead/slide hazards can only be cleared by sliding underneath;
+            // jumping over them is deliberately not accepted.
+            if (obstacle.kind === "slide") {
+                const overlapsHorizontally =
+                    playerBox.x < obstacleBox.x + obstacleBox.width &&
+                    playerBox.x + playerBox.width > obstacleBox.x;
+                return player.mode !== "slide" && overlapsHorizontally;
+            }
+
+            // Ground hazards are cleared by jumping, not by crouching.
             return rectanglesOverlap(playerBox, obstacleBox);
         });
     }
@@ -482,6 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
         scoreValue.textContent = formatScore(score);
 
         groundOffset = (groundOffset + speed * dt) % 90;
+        updateWindStreaks(dt);
 
         // Jump physics.
         if (!player.onGround) {
@@ -521,8 +527,11 @@ document.addEventListener("DOMContentLoaded", () => {
             obstacle.x -= speed * dt;
         });
 
+        // Obstacles are consumed only when they reach the black-hole mouth.
+        // Its visible right edge is approximately x=136 in the canvas.
+        const blackHoleCaptureX = 132;
         obstacles = obstacles.filter(
-            obstacle => obstacle.x + obstacle.width > -10
+            obstacle => obstacle.x + obstacle.width > blackHoleCaptureX
         );
 
         if (checkCollision()) {
@@ -588,6 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
         spawnTimer = 1.1;
 
         obstacles = [];
+        createWindStreaks();
 
         player.y = groundY;
         player.jumpVelocity = 0;
@@ -843,6 +853,7 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log("Anamir Runner: Initialising...");
 
         if (statusText) statusText.textContent = "";
+        createWindStreaks();
         drawScene();
 
         await loadAssets();

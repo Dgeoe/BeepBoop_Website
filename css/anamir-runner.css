@@ -1,8 +1,3 @@
-/* =========================================
-   ANAMIR WEB RUNNER
-   Uses the site's existing CSS variables.
-========================================= */
-
 .runner-page {
     --runner-bg: #090711;
     --runner-panel: #120e20;
