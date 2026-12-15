@@ -19,7 +19,7 @@
     padding: 75px 6% 42px;
     text-align: center;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, .18), transparent 65%),
+        radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.18), transparent 65%),
         var(--runner-bg);
 }
 
